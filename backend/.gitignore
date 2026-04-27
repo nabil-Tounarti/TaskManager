@@ -1,0 +1,123 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+# --- JAVA & BUILD TOOLS ---
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+
+# --- MAVEN ---
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.restoreBackup
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# If you use Maven Wrapper:
+!.mvn/wrapper/maven-wrapper.jar
+/mvnw
+/mvnw.cmd
+
+# --- GRADLE ---
+.gradle
+/build/
+!gradle/wrapper/gradle-wrapper.jar
+/gradlew
+/gradlew.bat
+
+# --- IDE (IntelliJ IDEA) ---
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/resources/archetype-resources/google-services.json
+
+# --- IDE (Eclipse) ---
+.metadata
+.recommenders
+.project
+.classpath
+.settings/
+*.launch
+.factorypath
+.springBeans
+
+# --- IDE (VS Code) ---
+.vscode/
+
+# --- CONFIGURATION & SECURITY (CRITICAL) ---
+# Ignore database connection details and secrets
+/src/main/resources/application-local.properties
+/src/main/resources/application-dev.properties
+*.env
+*.properties.local
+
+# --- DOCKER ---
+.docker/
+docker-compose.override.yml
+
+# --- OPERATING SYSTEM ---
+# macOS
+.DS_Store
+# Windows
+Thumbs.db
+desktop.ini
+

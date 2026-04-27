@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:15
+    container_name: task-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: taskmanager
+    ports:
+      - "5432:5432"
+
+  backend:
+    image: eclipse-temurin:21-jdk
+    container_name: task-api
+    volumes:
+      - .:/app
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    command: sleep infinity
+
