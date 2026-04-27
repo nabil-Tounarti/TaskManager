@@ -1,0 +1,207 @@
+/* task-detail-dialog.css */
+
+/* Le conteneur principal : aéré et subtil */
+.dialog-card {
+  background: #1f2937; /* Gris plus doux (slate-800) */
+  color: #f3f4f6;
+  border-radius: 16px; /* Des angles plus arrondis et modernes */
+  border: 1px solid #374151; /* Bordure très fine */
+  width: 550px;
+  max-width: 95vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Pour garantir que les coins restent arrondis */
+  
+  /* Ombre douce et profonde pour la profondeur */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  
+  /* Micro-animation à l'ouverture */
+  animation: slideIn 0.3s ease-out;
+}
+
+/* --- HEADER --- */
+header {
+  padding: 32px 32px 0; /* Beaucoup plus d'espace */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Le badge de statut : petit, pro, majuscules */
+.status-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  
+  /* Couleurs dynamiques selon le statut (simplifié ici, idéalement avec un @Input) */
+  background-color: #374151; /* Neutre */
+  color: #d1d5db;
+}
+
+/* Le bouton Fermer : subtil */
+.btn-close {
+  background: transparent;
+  border: none;
+  color: #6b7280; /* Gris moyen */
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-close:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f3f4f6;
+}
+
+/* Le titre : un input mais qui ressemble à un titre h2 */
+.title-input {
+  background: transparent; /* Pas de fond au repos */
+  border: 1px solid transparent; /* Pas de bordure au repos */
+  color: #ffffff;
+  font-size: 1.75rem; /* Plus grand pour la hiérarchie */
+  font-weight: 800; /* Plus gras */
+  padding: 8px 0; /* Juste de l'espace vertical */
+  margin-left: -2px; /* Pour aligner le texte parfaitement à gauche */
+  width: 100%;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.title-input:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.title-input:focus {
+  outline: none;
+  background: #111827;
+  border-color: #4b5563;
+  padding: 8px 12px;
+}
+
+/* --- MAIN --- */
+main {
+  padding: 16px 32px; /* Espace équilibré */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.description-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9ca3af; /* Gris clair */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+textarea {
+  background: #111827; /* Fond d'input très sombre (slate-950) */
+  border: 1px solid #374151; /* Bordure fine */
+  color: #cbd5e1;
+  padding: 16px;
+  border-radius: 12px; /* Plus arrondis */
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6; /* Plus d'espace entre les lignes pour la lecture */
+  resize: vertical;
+  transition: all 0.2s;
+  min-height: 150px;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #6366f1; /* Indigo au focus */
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* --- FOOTER --- */
+footer {
+  padding: 24px 32px 32px; /* Beaucoup d'espace en bas */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent; /* Pas besoin d'un fond différent */
+}
+
+.actions-right {
+  display: flex;
+  gap: 16px; /* Plus d'espace entre les boutons */
+}
+
+/* --- BOUTONS --- */
+button {
+  padding: 12px 24px; /* Plus grands pour être cliquables */
+  border-radius: 10px; /* Moins brutaux */
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent; /* Pour éviter les décalages de bordures */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Espace pour une éventuelle icône */
+}
+
+button:active {
+  transform: translateY(1px); /* Effet d'enfoncement subtil */
+}
+
+.btn-danger {
+  background-color: rgba(239, 68, 68, 0.1); /* Rouge très transparent */
+  color: #ef4444; /* Texte rouge vif */
+}
+
+.btn-danger:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #374151;
+  color: #d1d5db;
+}
+
+.btn-secondary:hover {
+  background-color: #4b5563;
+  color: #ffffff;
+}
+
+.btn-primary {
+  background-color: #6366f1; /* Indigo moderne */
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3); /* Légère lueur */
+}
+
+.btn-primary:hover {
+  background-color: #4f46e5;
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.5); /* Lueur plus forte au survol */
+}
+
+/* --- ANIMATIONS --- */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

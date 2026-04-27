@@ -5,15 +5,18 @@
       <p>Sprint 24 • {{ totalTasks() }} tâches actives</p>
     </div>
     <div class="header-right">
-      <button class="btn-primary">Add Task</button>
+      <button class="btn-add" (click)="openCreateDialog()">
+      <span>+</span> Add Task
+    </button>
     </div>
   </header>
 
   <main class="board-layout" cdkDropListGroup>
     @for (col of board(); track col.name) {
       <app-column 
-        [column]="col" 
-        (dropped)="drop($event, col.name)">
+        [column]="col"
+        (dropped)="drop($event, col.name)"
+        (taskSelected)="openTaskDetail($event)">
       </app-column>
     }
   </main>

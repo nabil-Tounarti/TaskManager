@@ -39,6 +39,24 @@ export class TaskService {
       .subscribe(data => this._tasks.set(data));
   }
 
+  addTask(title: string, description: string) {
+    const newTask = { title, description, status: TaskStatus.TODO };
+
+    this.httpClient.post<Task>(this.API_URL, newTask)
+      .pipe(catchError(this.handleError))
+      .subscribe(savedTask => {
+        this._tasks.update(tasks => [...tasks, savedTask]);
+      });
+  }
+
+  updateTask(task: Task) {
+    this.httpClient.put<Task>(`${this.API_URL}/${task.id}`, task)
+      .pipe(catchError(this.handleError))
+      .subscribe(updated => {
+        this._tasks.update(tasks => tasks.map(t => t.id === updated.id ? updated : t));
+      });
+  }
+
   updateTaskStatus(task: Task, newStatus: TaskStatus) {
     if (!task || task.id === undefined) {
       console.error("Erreur : Tentative de mise à jour d'une tâche sans ID", task);
@@ -59,6 +77,14 @@ export class TaskService {
         return this.handleError(err);
       }))
       .subscribe();
+  }
+
+  deleteTask(taskId: string) {
+    this.httpClient.delete<number>(`${this.API_URL}/${taskId}`)
+    .pipe(catchError(this.handleError))
+    .subscribe(() => {
+      this._tasks.update(tasks => tasks.filter(t => t.id !== taskId));
+    })
   }
 
   /**

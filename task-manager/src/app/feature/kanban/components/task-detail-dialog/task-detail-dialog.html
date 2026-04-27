@@ -1,0 +1,22 @@
+<div class="dialog-card">
+  <header>
+    <div class="header-top">
+      <span class="badge">{{ data.task.status }}</span>
+      <button class="btn-close" (click)="ref.close()">✕</button>
+    </div>
+    <input class="title-input" [(ngModel)]="title" placeholder="Titre de la tâche">
+  </header>
+
+  <main>
+    <label style="display: block; margin-bottom: 8px; color: #94a3b8;">Description</label>
+    <textarea [(ngModel)]="description" rows="5" placeholder="Ajouter une description..."></textarea>
+  </main>
+
+  <footer>
+    <button class="btn-danger" (click)="delete()">Supprimer</button>
+    <div class="actions-right">
+      <button class="btn-secondary" (click)="ref.close()">Fermer</button>
+      <button class="btn-primary" (click)="save()">Enregistrer</button>
+    </div>
+  </footer>
+</div>

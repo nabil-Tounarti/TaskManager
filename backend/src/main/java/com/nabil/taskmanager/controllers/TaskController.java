@@ -1,9 +1,11 @@
 package com.nabil.taskmanager.controllers;
 
 import com.nabil.taskmanager.Entities.Task;
-import com.nabil.taskmanager.repositories.TaskRepository;
 import com.nabil.taskmanager.exceptions.ResourceNotFoundException;
+import com.nabil.taskmanager.repositories.TaskRepository;
+import com.nabil.taskmanager.util.TaskStatus;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,8 +32,12 @@ public class TaskController {
     }
 
     @PostMapping
-    public Task createTask(@RequestBody Task task) {
-        return taskRepository.save(task);
+    public ResponseEntity<Task> createTask(@RequestBody Task task) {
+        // Sécurité : Forcer le statut à TODO pour une nouvelle tâche
+        task.setStatus(TaskStatus.TODO);
+        
+        Task savedTask = taskRepository.save(task);
+        return new ResponseEntity<>(savedTask, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")

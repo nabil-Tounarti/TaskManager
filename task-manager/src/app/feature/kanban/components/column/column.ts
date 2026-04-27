@@ -13,8 +13,14 @@ import { TaskCard } from '../task-card/task-card';
 export class ColumnComponent {
   column = input.required<Column>();
   dropped = output<CdkDragDrop<Task[]>>();
+  taskSelected = output<Task>();
 
   onDrop(event: CdkDragDrop<Task[]>) {
     this.dropped.emit(event);
-  }  
+  }
+
+  onTaskClicked(task: Task) {
+    this.taskSelected.emit(task);
+  }
+
 }

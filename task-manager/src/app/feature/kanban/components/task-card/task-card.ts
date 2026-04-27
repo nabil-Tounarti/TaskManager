@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Task } from '../../../../core/models/task.model';
 
 @Component({
@@ -9,4 +9,10 @@ import { Task } from '../../../../core/models/task.model';
 })
 export class TaskCard {
   task = input.required<Task>();
+  taskClicked = output<Task>();
+
+  onCardClick() {
+    this.taskClicked.emit(this.task());
+  }
+
 }
