@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+/* ✅ Le nouveau chemin simplifié */
+@import "@angular/cdk/overlay-prebuilt.css";
+
+/* 1. On force le HTML et le BODY à prendre 100% de la hauteur */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. On applique la couleur de fond sombre à TOUTE la page */
+body {
+  background-color: #0f172a; /* Ta couleur --bg-main */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. On s'assure que le composant racine ne bloque pas la hauteur */
+app-root {
+  display: block;
+  min-height: 100vh;
+}
