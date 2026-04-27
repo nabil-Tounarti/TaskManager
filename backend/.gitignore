@@ -79,8 +79,8 @@ buildNumber.properties
 .gradle
 /build/
 !gradle/wrapper/gradle-wrapper.jar
-/gradlew
-/gradlew.bat
+!gradlew
+!gradlew.bat
 
 # --- IDE (IntelliJ IDEA) ---
 .idea/
