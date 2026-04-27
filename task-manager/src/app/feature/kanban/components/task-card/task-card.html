@@ -1,0 +1,14 @@
+<div class="card-content">
+  <div class="card-header">
+    <span class="task-id">#{{ task().id }}</span> </div>
+  
+  <h3 class="task-title">{{ task().title }}</h3>
+  
+  @if (task().description) {
+    <p class="task-desc">{{ task().description }}</p>
+  }
+
+  <div class="card-footer">
+    <span class="status-badge">{{ task().status }}</span>
+  </div>
+</div>

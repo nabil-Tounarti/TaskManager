@@ -1,0 +1,20 @@
+<div class="board-container">
+  <header class="board-header">
+    <div class="header-left">
+      <h1>Project Management</h1>
+      <p>Sprint 24 • {{ totalTasks() }} tâches actives</p>
+    </div>
+    <div class="header-right">
+      <button class="btn-primary">Add Task</button>
+    </div>
+  </header>
+
+  <main class="board-layout" cdkDropListGroup>
+    @for (col of board(); track col.name) {
+      <app-column 
+        [column]="col" 
+        (dropped)="drop($event, col.name)">
+      </app-column>
+    }
+  </main>
+</div>

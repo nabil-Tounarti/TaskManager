@@ -1,0 +1,21 @@
+<div class="column-container">
+  <div class="column-header">
+    <h2>{{ column().name }}</h2>
+    <span class="task-count">{{ column().tasks.length }}</span>
+  </div>
+
+  <div
+    cdkDropList
+    [cdkDropListData]="column().tasks"
+    (cdkDropListDropped)="onDrop($event)"
+    class="task-list">
+    
+    @for (task of column().tasks; track task.id) {
+      <app-task-card 
+        [task]="task" 
+        cdkDrag 
+        [cdkDragData]="task"> 
+      </app-task-card>
+    }
+  </div>
+</div>

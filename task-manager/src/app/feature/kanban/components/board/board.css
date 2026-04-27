@@ -1,0 +1,69 @@
+:host {
+  /* Variables de couleurs "Slate" (Ardoise) pour un look moderne */
+  --bg-main: #0f172a;        /* Fond très sombre */
+  --bg-column: #1e293b;      /* Fond colonne */
+  --border-color: #334155;   /* Bordures subtiles */
+  --text-primary: #f8fafc;   /* Blanc cassé pour les yeux */
+  --text-secondary: #94a3b8; /* Gris pour le header */
+  --accent: #6366f1;         /* Indigo pour le style */
+}
+
+.board-container {
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- HEADER DU BOARD --- */
+.board-header {
+  padding: 24px 40px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px); /* Effet de flou moderne */
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+.header-left p {
+  margin: 4px 0 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* --- ZONE DES COLONNES --- */
+.board-layout {
+  display: flex;
+  gap: 24px;
+  padding: 32px;
+  align-items: flex-start;
+  overflow-x: auto;
+  flex-grow: 1;
+}
+
+/* Stylisation de la scrollbar pour qu'elle ne soit pas moche */
+.board-layout::-webkit-scrollbar {
+  height: 8px;
+}
+.board-layout::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+.board-layout::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+.board-layout::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
