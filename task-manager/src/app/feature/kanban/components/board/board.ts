@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, NgZone } from '@angular/core'; // Added NgZone
 import { CdkDragDrop, moveItemInArray, transferArrayItem, DragDropModule } from '@angular/cdk/drag-drop';
 import { TaskService } from './../../../../core/services/task';
 import { Task, TaskStatus } from './../../../../core/models/task.model';
@@ -7,8 +7,10 @@ import { Dialog } from '@angular/cdk/dialog';
 import { TaskFormDialog } from '../task-form-dialog/task-form-dialog';
 import { TaskDetailDialog } from '../task-detail-dialog/task-detail-dialog';
 
+
 @Component({
   selector: 'app-board',
+  standalone: true, // Assuming standalone based on your imports
   imports: [DragDropModule, ColumnComponent],
   templateUrl: './board.html',
   styleUrl: './board.css',
@@ -16,6 +18,7 @@ import { TaskDetailDialog } from '../task-detail-dialog/task-detail-dialog';
 export class Board implements OnInit {
   private dialog = inject(Dialog);
   private taskService = inject(TaskService);
+  private ngZone = inject(NgZone); // 1. Inject NgZone
   public board = this.taskService.board;
 
   ngOnInit() {
@@ -23,7 +26,7 @@ export class Board implements OnInit {
   }
 
   totalTasks = computed(() => {
-    return this.board().reduce((acc , col) => acc + col.tasks.length, 0 );
+    return this.board().reduce((acc, col) => acc + col.tasks.length, 0);
   });
 
   openCreateDialog() {
@@ -59,11 +62,9 @@ export class Board implements OnInit {
   drop(event: CdkDragDrop<Task[]>, columnStatus: TaskStatus) {
     const task = event.item.data as Task;
 
-    if (!task) {
-      console.warn("Le drag data est vide ! Vérifiez [cdkDragData] dans le HTML.");
-      return;
-    }
+    if (!task) return;
 
+    // 2. Perform the UI movement inside the NgZone to ensure the view updates
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
     } else {
@@ -73,8 +74,23 @@ export class Board implements OnInit {
         event.previousIndex,
         event.currentIndex
       );
-      
-      this.taskService.updateTaskStatus(task, columnStatus);
+
+      this.ngZone.runOutsideAngular(() => {
+        setTimeout(() => {
+          this.taskService.updateTaskStatus(task, columnStatus).subscribe({
+            next: () => {
+              // If you need to refresh UI after success, bring it back into the zone
+              // this.ngZone.run(() => { ... });
+            },
+            error: (err: any) => {
+              // Bring back into zone to update error signals if needed
+              this.ngZone.run(() => {
+                console.error("Failed to sync move to server", err);
+              });
+            }
+          });
+        }, 0);
+      });
     }
   }
 }

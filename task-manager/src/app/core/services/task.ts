@@ -1,7 +1,7 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../environments/environment.development';
-import { catchError, throwError } from 'rxjs';
+import { catchError, EMPTY, Observable, throwError } from 'rxjs';
 import { Task, TaskStatus } from '../models/task.model';
 
 @Injectable({
@@ -57,26 +57,27 @@ export class TaskService {
       });
   }
 
-  updateTaskStatus(task: Task, newStatus: TaskStatus) {
+  updateTaskStatus(task: Task, newStatus: TaskStatus): Observable<Task> { // Added Return Type
     if (!task || task.id === undefined) {
       console.error("Erreur : Tentative de mise à jour d'une tâche sans ID", task);
-      return;
+      return EMPTY; // Return an empty observable instead of void
     }
 
     const oldState = this._tasks();
     const updatedTask = { ...task, status: newStatus };
 
-    // 2. Mise à jour avec vérification de l'existence de 't'
     this._tasks.update(tasks => 
       tasks.map(t => (t && t.id === task.id) ? updatedTask : t)
     );
 
-    this.httpClient.put<Task>(`${this.API_URL}/${task.id}`, updatedTask)
-      .pipe(catchError((err) => {
-        this._tasks.set(oldState);
-        return this.handleError(err);
-      }))
-      .subscribe();
+    // Return the call so the component can subscribe
+    return this.httpClient.put<Task>(`${this.API_URL}/${task.id}`, updatedTask)
+      .pipe(
+        catchError((err: any) => {
+          this._tasks.set(oldState);
+          return this.handleError(err);
+        })
+      );
   }
 
   deleteTask(taskId: string) {
@@ -94,11 +95,15 @@ export class TaskService {
   private handleError(error: HttpErrorResponse) {
     let errorMessage = 'Une erreur inconnue est survenue';
     
-    if (error.error instanceof ErrorEvent) {
-      // Erreur côté client
+    // Check if ErrorEvent exists to prevent crashes in Node.js (SSR)
+    if (typeof ErrorEvent !== 'undefined' && error.error instanceof ErrorEvent) {
+      // Erreur côté client ou réseau
+      errorMessage = `Erreur : ${error.error.message}`;
+    } else if (error.error instanceof Error) {
+      // Fallback de sécurité pour les erreurs d'exécution
       errorMessage = `Erreur : ${error.error.message}`;
     } else {
-      // Erreur côté serveur
+      // Erreur côté serveur (HTTP 4xx, 5xx)
       errorMessage = `Code d'erreur : ${error.status}\nMessage : ${error.message}`;
     }
     

@@ -1,0 +1,56 @@
+<div class="min-h-screen bg-black flex items-center justify-center p-6">
+  <div class="w-full max-w-sm">
+    <div class="mb-12 text-center">
+      <h1 class="text-neutral-100 text-3xl font-extralight tracking-[0.2em] uppercase">Auth</h1>
+      <div class="h-px w-12 bg-neutral-800 mx-auto mt-4"></div>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="space-y-8">
+      <div class="space-y-2">
+        <label class="text-[10px] uppercase tracking-widest text-neutral-500 ml-1">Identity</label>
+        <input 
+          formControlName="username"
+          type="text"
+          placeholder="username"
+          class="w-full bg-transparent border-b border-neutral-800 py-3 px-1 text-neutral-300 focus:border-neutral-400 focus:outline-none transition-colors placeholder:text-neutral-700"
+        >
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-[10px] uppercase tracking-widest text-neutral-500 ml-1">Credential</label>
+        <input 
+          formControlName="password"
+          type="password"
+          placeholder="password"
+          class="w-full bg-transparent border-b border-neutral-800 py-3 px-1 text-neutral-300 focus:border-neutral-400 focus:outline-none transition-colors placeholder:text-neutral-700"
+        >
+      </div>
+
+      @if (errorMessage()) {
+        <div class="text-red-900 text-xs tracking-tight text-center bg-red-950/20 py-2 border border-red-900/30">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <div class="pt-4">
+        <button 
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading()"
+          class="w-full py-4 border border-neutral-800 text-neutral-400 text-xs uppercase tracking-[0.3em] hover:bg-neutral-100 hover:text-black transition-all duration-500 disabled:opacity-20"
+        >
+          @if (isLoading()) {
+            <span class="animate-pulse">Verifying...</span>
+          } @else {
+            Authorize
+          }
+        </button>
+      </div>
+    </form>
+
+    <div class="mt-12 text-center">
+      <a routerLink="/register" class="text-[10px] uppercase tracking-[0.2em] text-neutral-600 hover:text-neutral-300 transition-colors">
+        Request New Access
+      </a>
+    </div>
+  </div>
+</div>

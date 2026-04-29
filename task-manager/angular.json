@@ -25,14 +25,11 @@
               }
             ],
             "styles": ["src/styles.css"],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
+            "outputMode": "static",
             "security": {
               "allowedHosts": []
             },
-            "ssr": {
-              "entry": "src/server.ts"
-            }
+            "ssr": false
           },
           "configurations": {
             "production": {
@@ -65,16 +62,16 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "task-manager:build:production"
-            },
-            "development": {
-              "buildTarget": "task-manager:build:development"
-            }
+        "builder": "@angular/build:dev-server",
+        "configurations": {
+          "production": {
+            "buildTarget": "task-manager:build:production"
           },
-          "defaultConfiguration": "development"
+          "development": {
+            "buildTarget": "task-manager:build:development"
+          }
+        },
+        "defaultConfiguration": "development"
         },
         "test": {
           "builder": "@angular/build:unit-test"
