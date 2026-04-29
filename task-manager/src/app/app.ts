@@ -1,10 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Board } from './feature/kanban/components/board/board';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Board],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

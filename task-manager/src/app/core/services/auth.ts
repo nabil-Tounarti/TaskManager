@@ -3,6 +3,7 @@ import { environment } from '../../../environments/environment.development';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { AuthResponse } from '../models/auth.model';
+import { jwtDecode } from 'jwt-decode';
 
 @Injectable({
   providedIn: 'root'
@@ -43,7 +44,10 @@ export class AuthService {
   private saveTokens(response: AuthResponse): void {
     localStorage.setItem('accessToken', response.accessToken);
     localStorage.setItem('refreshToken', response.refreshToken);
-    localStorage.setItem('username', response.username);
+
+    if (response.username && response.username !== 'null' && response.username !== 'undefined') {
+      localStorage.setItem('username', response.username);
+    }
   }
 
   getToken(): string | null {
@@ -55,6 +59,33 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return !!this.getToken();
+    const token = localStorage.getItem('accessToken');
+    const refreshToken = localStorage.getItem('refreshToken');
+    
+    if (!token || !refreshToken) return false;
+
+    try {
+      const decoded: any = jwtDecode(token);
+      const currentTime = Math.floor(Date.now() / 1000);
+
+      if (decoded.exp < currentTime) {
+        false      
+      }
+
+      return true; 
+    } catch (e) {
+      return false;
+    }
   }
+
+  isTokenExpired(token: string): boolean {
+    try {
+      const expiry = (JSON.parse(atob(token.split('.')[1]))).exp;
+      const buffer = 30; // 30 seconds buffer
+      return (Math.floor((new Date).getTime() / 1000)) >= (expiry - buffer);
+    } catch {
+      return true; // If we can't parse it, assume it's bad
+    }
+  }
+
 }
