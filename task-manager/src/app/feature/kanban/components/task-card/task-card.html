@@ -9,6 +9,8 @@
   }
 
   <div class="card-footer">
-    <span class="status-badge">{{ task().status }}</span>
+    <span class="status-badge" [class]="'status-' + task().status.toLowerCase().replace(' ', '-')">
+      {{ task().status }}
+    </span>
   </div>
 </div>

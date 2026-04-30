@@ -1,13 +1,13 @@
 .dialog-card {
-  background: #1f2937; /* Gris très foncé */
-  border: 1px solid #374151; /* Bordure subtile pour séparer du fond */
+  background: #0a0a0a;
+  border: 1px solid #262626;
   border-radius: 12px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   width: 100%;
   max-width: 450px;
   overflow: hidden;
   animation: slideIn 0.2s ease-out;
-  color: #f3f4f6; /* Texte général en blanc cassé */
+  color: #fafafa;
 }
 
 header {
@@ -16,66 +16,113 @@ header {
 
 header h2 {
   margin: 0;
-  font-size: 1.25rem;
-  color: #ffffff; /* Titre bien blanc */
+  font-size: 1rem;
+  font-weight: 300;
+  color: #fafafa;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 header p {
-  margin: 4px 0 0;
-  font-size: 0.875rem;
-  color: #9ca3af; /* Texte secondaire gris clair */
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: #737373;
+  letter-spacing: 0.05em;
 }
 
 main {
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #d1d5db;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-left: 2px;
 }
 
-/* ⚡️ LA CORRECTION POUR LE TEXTE INVISIBLE ⚡️ */
 input, textarea {
   width: 100%;
   padding: 12px;
-  background: #111827; /* Fond d'input encore plus sombre */
-  border: 1px solid #4b5563;
-  border-radius: 6px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #262626;
+  border-radius: 0;
   font-size: 0.95rem;
-  color: #ffffff !important; /* FORCE le texte en blanc pour qu'il soit visible */
-  caret-color: #3b82f6; /* Curseur bleu */
+  color: #fafafa !important;
+  caret-color: #a3a3a3;
   transition: all 0.2s;
 }
 
 input::placeholder, textarea::placeholder {
-  color: #6b7280; /* Placeholder gris foncé pour ne pas confondre avec le texte saisi */
+  color: #404040;
 }
 
 input:focus, textarea:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
-  background: #0f172a;
+  border-color: #525252;
+  background: transparent;
 }
 
 footer {
   padding: 16px 24px;
-  background: #111827; /* Fond du footer légèrement différent */
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  border-top: 1px solid #374151;
+  border-top: 1px solid #171717;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #262626;
+  color: #737373;
+  padding: 12px 20px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 0;
+}
+
+.btn-secondary:hover {
+  border-color: #525252;
+  color: #a3a3a3;
+}
+
+.btn-primary {
+  background: transparent;
+  border: 1px solid #262626;
+  color: #fafafa;
+  padding: 12px 24px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 0;
+}
+
+.btn-primary:hover {
+  background: #fafafa;
+  color: #000000;
+  border-color: #fafafa;
+}
+
+.btn-primary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 button {

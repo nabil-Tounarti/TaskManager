@@ -1,7 +1,7 @@
 <div class="dialog-card">
   <header>
     <div class="header-top">
-      <span class="badge">{{ data.task.status }}</span>
+      <span class="status-badge" [class]="'status-' + data.task.status.toLowerCase().replace(' ', '-')">{{ data.task.status }}</span>
       <button class="btn-close" (click)="ref.close()">✕</button>
     </div>
     <input class="title-input" [(ngModel)]="title" placeholder="Titre de la tâche">

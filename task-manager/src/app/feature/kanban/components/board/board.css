@@ -1,11 +1,11 @@
 :host {
-  /* Variables de couleurs "Slate" (Ardoise) pour un look moderne */
-  --bg-main: #0f172a;        /* Fond très sombre */
-  --bg-column: #1e293b;      /* Fond colonne */
-  --border-color: #334155;   /* Bordures subtiles */
-  --text-primary: #f8fafc;   /* Blanc cassé pour les yeux */
-  --text-secondary: #94a3b8; /* Gris pour le header */
-  --accent: #6366f1;         /* Indigo pour le style */
+  /* Variables de couleurs inspirées du login - Theme sombre minimaliste */
+  --bg-main: #000000;        /* Fond noir pur comme le login */
+  --bg-column: #0a0a0a;      /* Fond colonne très sombre */
+  --border-color: #262626;   /* Bordures neutres sombres */
+  --text-primary: #fafafa;   /* Blanc cassé pour les yeux */
+  --text-secondary: #737373; /* Gris pour le header */
+  --accent: #a3a3a3;         /* Accent gris clair */
 }
 
 .board-container {
@@ -18,8 +18,8 @@
 /* --- HEADER DU BOARD --- */
 .board-header {
   padding: 24px 40px;
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(8px); /* Effet de flou moderne */
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   justify-content: space-between;
@@ -32,15 +32,18 @@
 .header-left h1 {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 300;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .header-left p {
-  margin: 4px 0 0 0;
+  margin: 8px 0 0 0;
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 /* --- ZONE DES COLONNES --- */
@@ -53,7 +56,7 @@
   flex-grow: 1;
 }
 
-/* Stylisation de la scrollbar pour qu'elle ne soit pas moche */
+/* Stylisation de la scrollbar */
 .board-layout::-webkit-scrollbar {
   height: 8px;
 }

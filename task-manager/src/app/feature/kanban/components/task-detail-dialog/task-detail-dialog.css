@@ -1,27 +1,23 @@
-/* task-detail-dialog.css */
+/* task-detail-dialog.css - Login Theme */
 
-/* Le conteneur principal : aéré et subtil */
+/* Le conteneur principal */
 .dialog-card {
-  background: #1f2937; /* Gris plus doux (slate-800) */
-  color: #f3f4f6;
-  border-radius: 16px; /* Des angles plus arrondis et modernes */
-  border: 1px solid #374151; /* Bordure très fine */
+  background: #0a0a0a;
+  color: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #262626;
   width: 550px;
   max-width: 95vw;
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* Pour garantir que les coins restent arrondis */
-  
-  /* Ombre douce et profonde pour la profondeur */
+  overflow: hidden;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-  
-  /* Micro-animation à l'ouverture */
   animation: slideIn 0.3s ease-out;
 }
 
 /* --- HEADER --- */
 header {
-  padding: 32px 32px 0; /* Beaucoup plus d'espace */
+  padding: 32px 32px 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -33,25 +29,42 @@ header {
   align-items: center;
 }
 
-/* Le badge de statut : petit, pro, majuscules */
+/* Le badge de statut */
 .status-badge {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.65rem;
+  font-weight: 400;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  
-  /* Couleurs dynamiques selon le statut (simplifié ici, idéalement avec un @Input) */
-  background-color: #374151; /* Neutre */
-  color: #d1d5db;
+  letter-spacing: 0.15em;
+  background-color: #171717;
+  color: #a3a3a3;
 }
 
-/* Le bouton Fermer : subtil */
+/* Status-specific colors */
+.status-badge.status-to-do {
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #94a3b8;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.status-badge.status-in-progress {
+  background-color: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.status-badge.status-done {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Le bouton Fermer */
 .btn-close {
   background: transparent;
   border: none;
-  color: #6b7280; /* Gris moyen */
+  color: #525252;
   cursor: pointer;
   font-size: 1.2rem;
   padding: 8px;
@@ -64,37 +77,38 @@ header {
 
 .btn-close:hover {
   background-color: rgba(255, 255, 255, 0.05);
-  color: #f3f4f6;
+  color: #a3a3a3;
 }
 
-/* Le titre : un input mais qui ressemble à un titre h2 */
+/* Le titre */
 .title-input {
-  background: transparent; /* Pas de fond au repos */
-  border: 1px solid transparent; /* Pas de bordure au repos */
-  color: #ffffff;
-  font-size: 1.75rem; /* Plus grand pour la hiérarchie */
-  font-weight: 800; /* Plus gras */
-  padding: 8px 0; /* Juste de l'espace vertical */
-  margin-left: -2px; /* Pour aligner le texte parfaitement à gauche */
+  background: transparent;
+  border: 1px solid transparent;
+  color: #fafafa;
+  font-size: 1.5rem;
+  font-weight: 300;
+  padding: 8px 0;
+  margin-left: -2px;
   width: 100%;
   border-radius: 8px;
   transition: all 0.2s;
+  letter-spacing: 0.05em;
 }
 
 .title-input:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .title-input:focus {
   outline: none;
-  background: #111827;
-  border-color: #4b5563;
+  background: transparent;
+  border-color: #404040;
   padding: 8px 12px;
 }
 
 /* --- MAIN --- */
 main {
-  padding: 16px 32px; /* Espace équilibré */
+  padding: 16px 32px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -102,23 +116,24 @@ main {
 
 .description-label {
   display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #9ca3af; /* Gris clair */
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #525252;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.2em;
   margin-bottom: 8px;
 }
 
 textarea {
-  background: #111827; /* Fond d'input très sombre (slate-950) */
-  border: 1px solid #374151; /* Bordure fine */
-  color: #cbd5e1;
-  padding: 16px;
-  border-radius: 12px; /* Plus arrondis */
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #262626;
+  color: #d4d4d4;
+  padding: 16px 0;
+  border-radius: 0;
   font-family: inherit;
-  font-size: 0.95rem;
-  line-height: 1.6; /* Plus d'espace entre les lignes pour la lecture */
+  font-size: 0.9rem;
+  line-height: 1.6;
   resize: vertical;
   transition: all 0.2s;
   min-height: 150px;
@@ -126,72 +141,77 @@ textarea {
 
 textarea:focus {
   outline: none;
-  border-color: #6366f1; /* Indigo au focus */
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  border-color: #525252;
+  background: transparent;
 }
 
 /* --- FOOTER --- */
 footer {
-  padding: 24px 32px 32px; /* Beaucoup d'espace en bas */
+  padding: 24px 32px 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: transparent; /* Pas besoin d'un fond différent */
+  background: transparent;
 }
 
 .actions-right {
   display: flex;
-  gap: 16px; /* Plus d'espace entre les boutons */
+  gap: 16px;
 }
 
 /* --- BOUTONS --- */
 button {
-  padding: 12px 24px; /* Plus grands pour être cliquables */
-  border-radius: 10px; /* Moins brutaux */
-  font-size: 0.9rem;
-  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 0;
+  font-size: 0.7rem;
+  font-weight: 400;
   cursor: pointer;
-  border: 1px solid transparent; /* Pour éviter les décalages de bordures */
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px; /* Espace pour une éventuelle icône */
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
 }
 
 button:active {
-  transform: translateY(1px); /* Effet d'enfoncement subtil */
+  transform: translateY(1px);
 }
 
 .btn-danger {
-  background-color: rgba(239, 68, 68, 0.1); /* Rouge très transparent */
-  color: #ef4444; /* Texte rouge vif */
+  background-color: transparent;
+  color: #525252;
+  border: 1px solid #262626;
 }
 
 .btn-danger:hover {
-  background-color: rgba(239, 68, 68, 0.2);
-  color: #ffffff;
+  border-color: #ef4444;
+  color: #ef4444;
 }
 
 .btn-secondary {
-  background-color: #374151;
-  color: #d1d5db;
+  background-color: transparent;
+  color: #737373;
+  border: 1px solid #262626;
 }
 
 .btn-secondary:hover {
-  background-color: #4b5563;
-  color: #ffffff;
+  border-color: #525252;
+  color: #a3a3a3;
 }
 
 .btn-primary {
-  background-color: #6366f1; /* Indigo moderne */
-  color: white;
-  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3); /* Légère lueur */
+  background-color: transparent;
+  color: #fafafa;
+  border: 1px solid #262626;
 }
 
 .btn-primary:hover {
-  background-color: #4f46e5;
-  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.5); /* Lueur plus forte au survol */
+  background-color: #fafafa;
+  color: #000000;
+  border-color: #fafafa;
 }
 
 /* --- ANIMATIONS --- */
