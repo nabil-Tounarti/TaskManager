@@ -17,6 +17,14 @@ public class Task {
   @Column(nullable = false)
   private String title;
 
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(name = "creator_id")
+  private User creator;
+
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(name = "assignee_id")
+  private User assignee;
+
   private String description;
 
   @Enumerated(EnumType.STRING)

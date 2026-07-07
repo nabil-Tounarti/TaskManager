@@ -16,20 +16,20 @@ export class TaskService {
 
   // Board exposé pour les composants (lecture seule)
   public board = computed(() => [
-    { 
-      id: 'todo', 
-      name: TaskStatus.TODO, 
-      tasks: this._tasks().filter(t => t.status === TaskStatus.TODO) 
+    {
+      id: 'todo',
+      name: TaskStatus.TODO,
+      tasks: this._tasks().filter(t => t.status === TaskStatus.TODO)
     },
-    { 
-      id: 'inprogress', 
-      name: TaskStatus.IN_PROGRESS, 
-      tasks: this._tasks().filter(t => t.status === TaskStatus.IN_PROGRESS) 
+    {
+      id: 'inprogress',
+      name: TaskStatus.IN_PROGRESS,
+      tasks: this._tasks().filter(t => t.status === TaskStatus.IN_PROGRESS)
     },
-    { 
-      id: 'done', 
-      name: TaskStatus.DONE, 
-      tasks: this._tasks().filter(t => t.status === TaskStatus.DONE) 
+    {
+      id: 'done',
+      name: TaskStatus.DONE,
+      tasks: this._tasks().filter(t => t.status === TaskStatus.DONE)
     }
   ]);
 
@@ -66,7 +66,7 @@ export class TaskService {
     const oldState = this._tasks();
     const updatedTask = { ...task, status: newStatus };
 
-    this._tasks.update(tasks => 
+    this._tasks.update(tasks =>
       tasks.map(t => (t && t.id === task.id) ? updatedTask : t)
     );
 
@@ -94,7 +94,7 @@ export class TaskService {
    */
   private handleError(error: HttpErrorResponse) {
     let errorMessage = 'Une erreur inconnue est survenue';
-    
+
     // Check if ErrorEvent exists to prevent crashes in Node.js (SSR)
     if (typeof ErrorEvent !== 'undefined' && error.error instanceof ErrorEvent) {
       // Erreur côté client ou réseau
@@ -106,7 +106,7 @@ export class TaskService {
       // Erreur côté serveur (HTTP 4xx, 5xx)
       errorMessage = `Code d'erreur : ${error.status}\nMessage : ${error.message}`;
     }
-    
+
     console.error(errorMessage);
     return throwError(() => new Error(errorMessage));
   }

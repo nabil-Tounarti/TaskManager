@@ -33,7 +33,7 @@ public class TaskController {
 
   @PostMapping
   public ResponseEntity<Task> createTask(@RequestBody Task task) {
-    // Sécurité : Forcer le statut à TODO pour une nouvelle tâche
+    // Sécurité : Forcer le statut à TO-DO pour une nouvelle tâche
     task.setStatus(TaskStatus.TODO);
 
     Task savedTask = taskRepository.save(task);

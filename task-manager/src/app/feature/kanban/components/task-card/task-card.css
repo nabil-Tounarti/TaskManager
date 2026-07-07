@@ -47,6 +47,16 @@
   overflow: hidden;
 }
 
+.task-reporter {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #737300;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .card-footer {
   margin-top: 16px;
   display: flex;

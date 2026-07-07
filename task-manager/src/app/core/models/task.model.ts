@@ -4,9 +4,18 @@ export enum TaskStatus {
   DONE = 'Done'
 }
 
+export interface User {
+  id: number;
+  username: string;
+  email: string;
+
+}
+
 export interface Task{
     id: string;
     title: string;
     description: string;
     status: TaskStatus;
+    creator?: User;
+    assignee?: User;
 }

@@ -10,6 +10,8 @@
   <main>
     <label style="display: block; margin-bottom: 8px; color: #94a3b8;">Description</label>
     <textarea [(ngModel)]="description" rows="5" placeholder="Ajouter une description..."></textarea>
+    <label style="display: block; margin-bottom: 8px; color: #94a3b8;">Reporter</label>
+    <div>{{ data.task.creator?.username}}</div>
   </main>
 
   <footer>

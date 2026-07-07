@@ -1,12 +1,15 @@
 <div class="card-content"  (click)="onCardClick()">
   <div class="card-header">
     <span class="task-id">#{{ task().id }}</span> </div>
-  
+
   <h3 class="task-title">{{ task().title }}</h3>
-  
+
   @if (task().description) {
     <p class="task-desc">{{ task().description }}</p>
   }
+
+  <h3 class="task-reporter">reporter</h3>
+  <p class="task-desc">{{ task().creator?.username}}</p>
 
   <div class="card-footer">
     <span class="status-badge" [class]="'status-' + task().status.toLowerCase().replace(' ', '-')">

@@ -1,7 +1,9 @@
 package com.nabil.taskmanager;
 
 import com.nabil.taskmanager.entities.Task;
+import com.nabil.taskmanager.entities.User;
 import com.nabil.taskmanager.repositories.TaskRepository;
+import com.nabil.taskmanager.repositories.UserRepository;
 import com.nabil.taskmanager.util.TaskStatus;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -16,12 +18,16 @@ public class TaskmanagerApplication {
   }
 
   @Bean
-  CommandLineRunner start(TaskRepository repo) {
+  CommandLineRunner start(TaskRepository repo, UserRepository userRepository) {
     return args -> {
       if (repo.count() == 0) {
-        repo.save(new Task(null, "Finaliser le Backend", "Setup Spring Boot et Docker", TaskStatus.DONE));
-        repo.save(new Task(null, "Connecter Angular", "Utiliser HttpClient pour l'API", TaskStatus.IN_PROGRESS));
-        repo.save(new Task(null, "Améliorer l'UI", "Ajouter des animations de transition", TaskStatus.TODO));
+        User user = new User("nabil", "tounarti", "test");
+        userRepository.save(user);
+        repo.save(new Task(null, "Finaliser le Backend", user, user, "Setup Spring Boot et Docker", TaskStatus.DONE));
+        repo.save(
+            new Task(null, "Connecter Angular", user, user, "Utiliser HttpClient pour l'API", TaskStatus.IN_PROGRESS));
+        repo.save(
+            new Task(null, "Améliorer l'UI", user, user, "Ajouter des animations de transition", TaskStatus.TODO));
         System.out.println("✅ Database Seeded with sample tasks");
       }
     };
